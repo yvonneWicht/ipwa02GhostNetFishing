@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="ghostNetTable">
+<h2>Tabelle aller gemeldeten Netze</h2>
+<p th:if="${successMessage}" th:text="${successMessage}" class="text-success"></p>
+<table class="table">
+    <thead>
+    <tr>
+        <th scope="col">Meldedatum</th>
+        <th th:if="${session.currentUser != null}" scope="col">Meldende Person</th>
+        <th scope="col">Latitude</th>
+        <th scope="col">Longitude</th>
+        <th scope="col">Status</th>
+        <th th:if="${session.currentUser != null}" scope="col">Bergende Person</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="ghostNet : ${ghostNets}">
+
+        <td th:text="${#dates.format(ghostNet.reportingDate, 'dd.MM.yyyy, hh:mm') + ' Uhr'}"></td>
+        <td th:if="${session.currentUser != null}"
+            th:text="${ghostNet.getReporterFirstName() + ' ' + ghostNet.getReporterLastName()}"></td>
+        <td th:text="${ghostNet.latitude}"></td>
+        <td th:text="${ghostNet.longitude}"></td>
+        <td>
+            <span th:if="${session.currentUser == null}" th:text="${ghostNet.state}"></span>
+            <form th:action="@{/}" th:object="${ghostNet}" th:if="${session.currentUser != null}" method="post">
+                <label for="states"></label>
+                <select id="states" name="states">
+                    <option th:each="state : ${states}"
+                            th:value="${state}"
+                            th:text="${state.getStateName()}"
+                            th:selected="${state.equals(ghostNet.state)}">
+                    </option>
+                </select>
+                <input type="hidden" name="id" th:value="${ghostNet.id}"/>
+                <button type="submit" class="btn btn-light">Status ändern</button>
+            </form>
+        </td>
+        <td th:if="${session.currentUser != null}" th:text="${ghostNet.recoveringUser}"></td>
+    </tr>
+    </tbody>
+</table>
+</div>
+</html>

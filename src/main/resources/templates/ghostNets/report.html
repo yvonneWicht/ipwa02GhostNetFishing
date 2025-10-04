@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${pageTitle})}"></head>
+<body class="mx-5">
+<header th:replace="~{fragments/nav :: nav}"></header>
+<main>
+    <h1>Geisternetz melden</h1>
+    <form th:action="@{/ghostNets/report}" th:object="${ghostNetReportDTO}" method="post">
+        <div class="row mb-3">
+            <label for="latitude" class="col-2 col-form-label">Latitude</label>
+            <div class="col-10">
+                <input type="text" id="latitude" name="latitude" th:field="*{latitude}"/>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="longitude" class="col-2 col-form-label">Longitude</label>
+            <div class="col-10">
+                <input type="text" id="longitude" name="longitude" th:field="*{longitude}"/>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="sizeInQm" class="col-2 col-form-label">Geschätzte Größe in m²</label>
+            <div class="col-10">
+                <input type="number" id="sizeInQM" name="sizeInQm" th:field="*{sizeInQm}"/>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="reporterFirstName" class="col-2 col-form-label">Vorname</label>
+            <div class="col-10">
+                <input type="text" id="reporterFirstName" name="sizeInQm" th:field="*{reporterFirstName}"/>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="reporterLastName" class="col-2 col-form-label">Nachname</label>
+            <div class="col-10">
+                <input type="text" id="reporterLastName" name="sizeInQm" th:field="*{reporterLastName}"/>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Geisternetz melden</button>
+    </form>
+    <p th:if="${successMessage}" th:text="${successMessage}" class="text-success"></p>
+    <p th:if="${errorMessage}" th:text="${errorMessage}" class="text-danger"></p>
+
+<!--    TODO Schalter für eingeloggte User ob man dennoch anonym melden will (ohne Tel-Nummer) -->
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

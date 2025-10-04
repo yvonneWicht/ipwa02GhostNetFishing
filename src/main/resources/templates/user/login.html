@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${pageTitle})}"></head>
+<body class="mx-5">
+<header th:replace="~{fragments/nav :: nav}"></header>
+<main>
+    <h1>Login</h1>
+    <form th:action="@{/user/login}" th:object="${userLoginDTO}" method="post">
+        <div class="row mb-3">
+            <label for="email" class="col-2 col-form-label">E-Mail</label>
+            <div class="col-10">
+                <input type="text" id="email" name="email" th:field="*{email}"/>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="password" class="col-2 col-form-label">Passwort</label>
+            <div class="col-10">
+                <input type="password" id="password" name="password" th:field="*{password}"/>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <p th:if="${errorMessage}" th:text="${errorMessage}" class="text-danger"></p>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

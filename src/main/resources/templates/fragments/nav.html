@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<header th:fragment="nav">
+    <nav class="navbar navbar-expand-lg navbar-light mb-3">
+        <div class="container-fluid">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item">
+                        <a class="btn btn-primary" aria-current="page" th:href="@{~/}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary" aria-current="page" th:href="@{~/ghostNets/report}">Geisternetz melden</a>
+                    </li>
+                    <li th:if="${session.currentUser != null}" class="nav-item">
+                        <a class="btn btn-primary" th:href="@{~/user/account}">Mein Profil</a>
+                    </li>
+                    <li th:if="${session.currentUser == null}" class="nav-item">
+                        <a class="btn btn-secondary" th:href="@{~/user/register}">Registrieren</a>
+                    </li>
+                    <li th:if="${session.currentUser == null}" class="nav-item">
+                        <a class="btn btn-secondary" th:href="@{~/user/login}">Login</a>
+                    </li>
+                    <li th:if="${session.currentUser != null}" class="nav-item">
+                        <form th:action="@{/user/logout}" method="post">
+                            <button type="submit" class="btn btn-secondary">Logout</button>
+                        </form>
+                    </li>
+                </ul>
+        </div>
+    </nav>
+</header>
+</html>
