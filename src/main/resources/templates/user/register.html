@@ -5,6 +5,12 @@
 <header th:replace="~{fragments/nav :: nav}"></header>
 <main>
     <h1>Registrierungsformular</h1>
+    <div th:if="${successMessage}" th:text="${successMessage}" class="my-4 alert alert-success"></div>
+    <div th:if="${errorMessage}" class="my-4 alert alert-danger">
+        <ul>
+            <li th:each="message : ${errorMessage}" th:text="${message}"></li>
+        </ul>
+    </div>
     <form th:action="@{/user/register}" th:object="${userRegisterDTO}" method="post">
         <div class="row mb-3">
             <label for="firstName" class="col-2 col-form-label">Vorname</label>
@@ -44,8 +50,6 @@
         </div>
         <button type="submit" class="btn btn-primary">Registrieren</button>
     </form>
-    <p th:if="${successMessage}" th:text="${successMessage}" class="text-success"></p>
-    <p th:if="${errorMessage}" th:text="${errorMessage}" class="text-danger"></p>
 </main>
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>

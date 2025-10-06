@@ -1,6 +1,5 @@
 package com.example.ghostnetfishing.dto;
 
-import com.example.ghostnetfishing.entities.GhostNet;
 import com.example.ghostnetfishing.entities.GhostNetState;
 import com.example.ghostnetfishing.entities.User;
 
@@ -16,8 +15,9 @@ public class GhostNetsFullDTO {
     private GhostNetState state;
     private String reporterFirstName;
     private String reporterLastName;
-    private String reporterPhoneNumber;
     private User recoveringUser;
+    private User lastChangesUser;
+    private Date lastChangesDate;
 
     public GhostNetsFullDTO() {}
 
@@ -30,8 +30,9 @@ public class GhostNetsFullDTO {
             GhostNetState state,
             String reporterFirstName,
             String reporterLastName,
-            String reporterPhoneNumber,
-            User recoveringUser) {
+            User recoveringUser,
+            User lastChangesUser,
+            Date lastChangesDate) {
         this.id = id;
         this.latitude = latitude;
         this.longitude = longitude;
@@ -40,8 +41,9 @@ public class GhostNetsFullDTO {
         this.state = state;
         this.reporterFirstName = reporterFirstName;
         this.reporterLastName = reporterLastName;
-        this.reporterPhoneNumber = reporterPhoneNumber;
         this.recoveringUser = recoveringUser;
+        this.lastChangesUser = lastChangesUser;
+        this.lastChangesDate = lastChangesDate;
     }
 
     public UUID getId() {
@@ -108,19 +110,27 @@ public class GhostNetsFullDTO {
         this.reporterLastName = reporterLastName;
     }
 
-    public String getReporterPhoneNumber() {
-        return reporterPhoneNumber;
-    }
-
-    public void setReporterPhoneNumber(String reporterPhoneNumber) {
-        this.reporterPhoneNumber = reporterPhoneNumber;
-    }
-
     public User getRecoveringUser() {
         return recoveringUser;
     }
 
     public void setRecoveringUser(User recoveringUser) {
         this.recoveringUser = recoveringUser;
+    }
+
+    public User getLastChangesUser() {
+        return lastChangesUser;
+    }
+
+    public void setLastChangesUser(User lastChangesUser) {
+        this.lastChangesUser = lastChangesUser;
+    }
+
+    public Date getLastChangesDate() {
+        return lastChangesDate;
+    }
+
+    public void setLastChangesDate(Date lastChangesDate) {
+        this.lastChangesDate = lastChangesDate;
     }
 }

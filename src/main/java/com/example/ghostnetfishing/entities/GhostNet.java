@@ -27,22 +27,28 @@ public class GhostNet {
 
     private String reporterFirstName;
     private String reporterLastName;
-    private String reporterPhoneNumber;
 
     @ManyToOne(fetch = FetchType.EAGER) //wird immer geladen, lazy würde nur bei explizitem aufruf von getUser() laden, ich kann eager nutzen, da ich durch meine DTO-Schicht die Daten sowieso nur lade, wenn ein user eingeloggt ist
     @JoinColumn(name = "recovering_user_id", referencedColumnName="id", nullable = true)
     private User recoveringUser;
 
-    //TODO Name und Vorname mit in die Tabelle, Tel-Nr. nullable -> mehrere anonyme Meldungen würden sonst zu doppelten User-Einträgen in der DB führen
+    private Date lastChangesDate;
+    @ManyToOne(fetch = FetchType.EAGER) //wird immer geladen, lazy würde nur bei explizitem aufruf von getUser() laden, ich kann eager nutzen, da ich durch meine DTO-Schicht die Daten sowieso nur lade, wenn ein user eingeloggt ist
+    @JoinColumn(name = "last_changes_user_id", referencedColumnName="id", nullable = true)
+    private User lastChangesUser;
+
+    //Name und Vorname mit in die Tabelle, mehrere anonyme Meldungen würden sonst zu doppelten User-Einträgen in der DB führen
 
     public GhostNet() {
 
     }
 
-    public GhostNet(Double latitude, Double longitude, Integer sizeInQm, Date reportingDate, GhostNetState state) {
+    public GhostNet(Double latitude, Double longitude, Integer sizeInQm, String reporterFirstName, String reporterLastName, Date reportingDate, GhostNetState state) {
         this.latitude = latitude;
         this.longitude = longitude;
         this.sizeInQm = sizeInQm;
+        this.reporterFirstName = reporterFirstName;
+        this.reporterLastName = reporterLastName;
         this.reportingDate = reportingDate;
         this.state = state;
     }
@@ -111,19 +117,27 @@ public class GhostNet {
         this.reporterLastName = reporterLastName;
     }
 
-    public String getReporterPhoneNumber() {
-        return reporterPhoneNumber;
-    }
-
-    public void setReporterPhoneNumber(String reporterPhoneNumber) {
-        this.reporterPhoneNumber = reporterPhoneNumber;
-    }
-
     public User getRecoveringUser() {
         return recoveringUser;
     }
 
     public void setRecoveringUser(User recoveringUser) {
         this.recoveringUser = recoveringUser;
+    }
+
+    public Date getLastChangesDate() {
+        return lastChangesDate;
+    }
+
+    public void setLastChangesDate(Date lastChangesDate) {
+        this.lastChangesDate = lastChangesDate;
+    }
+
+    public User getLastChangesUser() {
+        return lastChangesUser;
+    }
+
+    public void setLastChangesUser(User lastChangesUser) {
+        this.lastChangesUser = lastChangesUser;
     }
 }

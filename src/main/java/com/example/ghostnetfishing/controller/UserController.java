@@ -7,27 +7,27 @@ import com.example.ghostnetfishing.dto.UserResponseDTO;
 import com.example.ghostnetfishing.entities.User;
 import com.example.ghostnetfishing.repositories.UserRepository;
 import com.example.ghostnetfishing.service.UserService;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import org.springframework.http.HttpStatus;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.support.SessionStatus;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.List;
 
 @Controller
 @SessionAttributes("currentUser")
 @RequestMapping("/user")
 public class UserController {
     private final UserService userService;
-    private final UserRepository userRepository;
 
-    public UserController(final UserService userService, final UserRepository userRepository) {
+    public UserController(final UserService userService) {
         this.userService = userService;
-        this.userRepository = userRepository;
     }
 
     @GetMapping("/register")
@@ -38,17 +38,27 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public String registerUser(@ModelAttribute("userRegisterDTO") UserRegisterDTO dto, RedirectAttributes redirectAttributes, Model model) {
-        //TODO: Aufbau prüfen bzw. Vereinheitlichen
+    public String registerUser(@Valid @ModelAttribute("userRegisterDTO") UserRegisterDTO dto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
+
+        //TODO: bindingResult zentral ablegen in helper?
+        if (bindingResult.hasErrors()) {
+            List<String> errorMessages = bindingResult.getAllErrors().stream()
+                    .map(ObjectError::getDefaultMessage)
+                    .toList();
+
+            model.addAttribute("errorMessage", errorMessages);
+            return "user/register";
+        }
+
         try {
             userService.createNewUser(dto);
             redirectAttributes.addFlashAttribute("successMessage", "Registrierung erfolgreich");
             //Redirect um Request zu leeren
             return "redirect:/user/register";
-        } catch (ResponseStatusException e) {
+        }
+        catch (ResponseStatusException e) {
             model.addAttribute("errorMessage", e.getReason());
-            //kein Redirect damit eingegebene Werte bestehen bleiben
-            return "/user/register";
+            return "user/register";
         }
     }
 
@@ -61,8 +71,19 @@ public class UserController {
 
     @PostMapping("/login")
     public String loginUser(
-            @ModelAttribute("userLoginDTO") UserLoginDTO dto,
+            @Valid @ModelAttribute("userLoginDTO") UserLoginDTO dto,
+            BindingResult bindingResult,
             Model model) {
+
+        //TODO: bindingResult zentral ablegen in helper?
+        if (bindingResult.hasErrors()) {
+            List<String> errorMessages = bindingResult.getAllErrors().stream()
+                    .map(ObjectError::getDefaultMessage)
+                    .toList();
+
+            model.addAttribute("errorMessage", errorMessages);
+            return "user/login";
+        }
 
         try {
             User loggedInUser = userService.loginUser(dto);
@@ -81,22 +102,6 @@ public class UserController {
             model.addAttribute("errorMessage", e.getReason());
             return "/user/login"; // zurück zum Login-Formular mit Fehlermeldung
         }
-    }
-
-
-    @GetMapping("/account")
-    public String GoToUserAccount(@SessionAttribute("currentUser") UserResponseDTO user, Model model) {
-        model.addAttribute("user", user);
-
-        //TODO entweder entfernen oder echten Fallback einbauen, falls die URL manuell eingegeben wird
-        if (user == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Kein User eingeloggt."
-            );
-        }
-
-        return "user/account";
     }
 
     @PostMapping("/logout")

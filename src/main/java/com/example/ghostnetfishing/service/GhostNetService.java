@@ -13,20 +13,23 @@ import com.example.ghostnetfishing.entities.GhostNetState;
 import com.example.ghostnetfishing.entities.User;
 import com.example.ghostnetfishing.repositories.GhostNetRepository;
 import com.example.ghostnetfishing.repositories.UserRepository;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.server.ResponseStatusException;
 
+import static com.example.ghostnetfishing.entities.GhostNetState.*;
+
 @Service
 public class GhostNetService {
     private final GhostNetRepository ghostNetRepository;
-    private final UserRepository UserRepository;
+    private final UserRepository userRepository;
 
-    public GhostNetService(final GhostNetRepository ghostNetRepository, final UserRepository UserRepository) {
+    public GhostNetService(final GhostNetRepository ghostNetRepository, final UserRepository userRepository) {
         this.ghostNetRepository = ghostNetRepository;
-        this.UserRepository = UserRepository;
+        this.userRepository = userRepository;
     }
 
     // sorgt dafür, dass die gesamte Methode ausgeführt wird, oder nichts, schlägt also ein Teil fehl, 
@@ -34,30 +37,20 @@ public class GhostNetService {
     // nur für Create, Update, Delete Methoden
     @Transactional
     public GhostNet createNewGhostNet(GhostNetReportDTO dto) {
-        if (dto.getLatitude() == null ||
-                dto.getLongitude() == null ||
-                dto.getSizeInQm() == null ||
-                dto.getReporterFirstName().isEmpty() ||
-                dto.getReporterLastName().isEmpty()) {
-            //TODO Exception kann zentral abgelegt werden, da aktuell Duplicated Code
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Bitte fülle alle Formularfelder aus.");
-        }
-
         Date currentDate = new Date();
 
         GhostNet newGhostNet = new GhostNet(
                 dto.getLatitude(),
                 dto.getLongitude(),
                 dto.getSizeInQm(),
+                dto.getReporterFirstName(),
+                dto.getReporterLastName(),
                 currentDate,
-                GhostNetState.REPORTED
+                REPORTED
         );
         return ghostNetRepository.save(newGhostNet);
     }
 
-    @Transactional
     public List<GhostNetsFullDTO> getFullGhostNets() {
         return ghostNetRepository.findAllByOrderByReportingDateDesc()
                 .stream()
@@ -70,13 +63,13 @@ public class GhostNetService {
                         ghostNet.getState(),
                         ghostNet.getReporterFirstName(),
                         ghostNet.getReporterLastName(),
-                        ghostNet.getReporterPhoneNumber(),
-                        ghostNet.getRecoveringUser()
+                        ghostNet.getRecoveringUser(),
+                        ghostNet.getLastChangesUser(),
+                        ghostNet.getLastChangesDate()
                 ))
                 .toList();
     }
 
-    @Transactional
     public List<GhostNetsMinimumDTO> getMinimumGhostNets() {
         return ghostNetRepository.findAllByOrderByReportingDateDesc()
                 .stream()
@@ -91,23 +84,33 @@ public class GhostNetService {
                 .toList();
     }
 
+    //TODO: nochmal vollständig die Methode durchdenken
     @Transactional
-    public GhostNet updateState(GhostNetsFullDTO ghostNet) {
-        Optional<GhostNet> existingGhostNet = ghostNetRepository.findById(ghostNet.getId());
+    public GhostNet updateState(UUID id, GhostNetState newState, UUID currentUserId) {
+        Optional<GhostNet> existingGhostNet = ghostNetRepository.findById(id);
 
-        if(existingGhostNet.isPresent()) {
-            GhostNet ghostNetToUpdate = existingGhostNet.get();
-            System.out.println("Status aus Formular: " + ghostNet.getState());
-            //TODO: der Status wird nicht erkannt, im GhostNet wird dann <null> in der Spalte eingetragen
-            ghostNetToUpdate.setState(ghostNet.getState());
-            //Der null-Wert wird im GhostNet gespeichert
-            return ghostNetRepository.save(ghostNetToUpdate);
+        Optional<User> existingCurrentUser = userRepository.findById(currentUserId);
+        User currentUser = new User();
+        Date currentDate = new Date();
+
+        if (existingCurrentUser.isPresent()) {
+            currentUser = existingCurrentUser.get();
         }
 
-        //TODO: wenn state auf Bergung bevorstehend gebracht wird, UserID der bergenden Person hinzufügen
-//        Ist der Ausgangsstatus Bergung bevorstehend und das wird geändert, wird die User-ID wieder entfernt
+        if (existingGhostNet.isPresent()) {
+            GhostNet ghostNetToUpdate = existingGhostNet.get();
+            ghostNetToUpdate.setState(newState);
 
+            if (newState.equals(RECOVERY_PENDING)) {
+                ghostNetToUpdate.setRecoveringUser(currentUser);
+            } else if (newState.equals(REPORTED) || newState.equals(MISSING)) {
+                ghostNetToUpdate.setRecoveringUser(null);
+            }
+
+            ghostNetToUpdate.setLastChangesDate(currentDate);
+            ghostNetToUpdate.setLastChangesUser(currentUser);
+            return ghostNetRepository.save(ghostNetToUpdate);
+        }
         return new GhostNet();
-
     }
 }

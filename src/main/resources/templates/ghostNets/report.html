@@ -5,6 +5,12 @@
 <header th:replace="~{fragments/nav :: nav}"></header>
 <main>
     <h1>Geisternetz melden</h1>
+    <div th:if="${successMessage}" th:text="${successMessage}" class="alert alert-success"></div>
+    <div th:if="${errorMessage}" class="my-4 alert alert-danger">
+        <ul>
+            <li th:each="message : ${errorMessage}" th:text="${message}"></li>
+        </ul>
+    </div>
     <form th:action="@{/ghostNets/report}" th:object="${ghostNetReportDTO}" method="post">
         <div class="row mb-3">
             <label for="latitude" class="col-2 col-form-label">Latitude</label>
@@ -24,6 +30,7 @@
                 <input type="number" id="sizeInQM" name="sizeInQm" th:field="*{sizeInQm}"/>
             </div>
         </div>
+        <div th:class="${session.currentUser} ? 'd-none' : ''">
         <div class="row mb-3">
             <label for="reporterFirstName" class="col-2 col-form-label">Vorname</label>
             <div class="col-10">
@@ -36,12 +43,9 @@
                 <input type="text" id="reporterLastName" name="sizeInQm" th:field="*{reporterLastName}"/>
             </div>
         </div>
+        </div>
         <button type="submit" class="btn btn-primary">Geisternetz melden</button>
     </form>
-    <p th:if="${successMessage}" th:text="${successMessage}" class="text-success"></p>
-    <p th:if="${errorMessage}" th:text="${errorMessage}" class="text-danger"></p>
-
-<!--    TODO Schalter für eingeloggte User ob man dennoch anonym melden will (ohne Tel-Nummer) -->
 </main>
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
