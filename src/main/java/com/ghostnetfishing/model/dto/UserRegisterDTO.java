@@ -1,4 +1,4 @@
-package com.example.ghostnetfishing.dto;
+package com.ghostnetfishing.model.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

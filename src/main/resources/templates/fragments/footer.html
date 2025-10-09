@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <footer th:fragment="footer">
+    <div th:if="${session.currentUser != null}">
+        Eingeloggt als: <span th:text="${session.currentUser.firstName + ' ' + session.currentUser.lastName}"></span>
+    </div>
     <div class="fw-light mt-3">
-        Copyright: Yvonne Wicht, Matrikel-Nummer
+        Copyright: Yvonne Wicht, Matrikel-Nummer: 3220657
     </div>
 </footer>
 </html>

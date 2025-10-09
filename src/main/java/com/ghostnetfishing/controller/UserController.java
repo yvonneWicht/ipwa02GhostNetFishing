@@ -1,12 +1,11 @@
-package com.example.ghostnetfishing.controller;
+package com.ghostnetfishing.controller;
 
 
-import com.example.ghostnetfishing.dto.UserLoginDTO;
-import com.example.ghostnetfishing.dto.UserRegisterDTO;
-import com.example.ghostnetfishing.dto.UserResponseDTO;
-import com.example.ghostnetfishing.entities.User;
-import com.example.ghostnetfishing.repositories.UserRepository;
-import com.example.ghostnetfishing.service.UserService;
+import com.ghostnetfishing.model.dto.UserLoginDTO;
+import com.ghostnetfishing.model.dto.UserRegisterDTO;
+import com.ghostnetfishing.model.dto.UserResponseDTO;
+import com.ghostnetfishing.model.entities.User;
+import com.ghostnetfishing.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -40,7 +39,6 @@ public class UserController {
     @PostMapping("/register")
     public String registerUser(@Valid @ModelAttribute("userRegisterDTO") UserRegisterDTO dto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
 
-        //TODO: bindingResult zentral ablegen in helper?
         if (bindingResult.hasErrors()) {
             List<String> errorMessages = bindingResult.getAllErrors().stream()
                     .map(ObjectError::getDefaultMessage)
@@ -75,7 +73,6 @@ public class UserController {
             BindingResult bindingResult,
             Model model) {
 
-        //TODO: bindingResult zentral ablegen in helper?
         if (bindingResult.hasErrors()) {
             List<String> errorMessages = bindingResult.getAllErrors().stream()
                     .map(ObjectError::getDefaultMessage)

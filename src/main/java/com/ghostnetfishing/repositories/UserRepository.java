@@ -1,6 +1,6 @@
-package com.example.ghostnetfishing.repositories;
+package com.ghostnetfishing.repositories;
 
-import com.example.ghostnetfishing.entities.User;
+import com.ghostnetfishing.model.entities.User;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

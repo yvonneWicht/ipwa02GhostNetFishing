@@ -1,4 +1,4 @@
-package com.example.ghostnetfishing.entities;
+package com.ghostnetfishing.model.entities;
 
 
 import jakarta.persistence.*;

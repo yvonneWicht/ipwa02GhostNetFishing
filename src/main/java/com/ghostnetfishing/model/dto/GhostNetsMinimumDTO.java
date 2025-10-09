@@ -1,6 +1,6 @@
-package com.example.ghostnetfishing.dto;
+package com.ghostnetfishing.model.dto;
 
-import com.example.ghostnetfishing.entities.GhostNetState;
+import com.ghostnetfishing.model.enums.GhostNetState;
 
 import java.util.Date;
 import java.util.UUID;

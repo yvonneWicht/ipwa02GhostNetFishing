@@ -1,10 +1,12 @@
-package com.example.ghostnetfishing.service;
+package com.ghostnetfishing.service;
 
-import com.example.ghostnetfishing.dto.UserLoginDTO;
-import com.example.ghostnetfishing.dto.UserRegisterDTO;
-import com.example.ghostnetfishing.entities.User;
-import com.example.ghostnetfishing.repositories.UserRepository;
+import com.ghostnetfishing.model.dto.UserLoginDTO;
+import com.ghostnetfishing.model.dto.UserRegisterDTO;
+import com.ghostnetfishing.model.entities.User;
+import com.ghostnetfishing.repositories.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -12,6 +14,9 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    //Kmbination aus Bean und Autowired sorgt dafür, dass nur ein Objekt erzeugt wird, welches überall genutzt wird
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
@@ -24,12 +29,14 @@ public class UserService {
                     HttpStatus.CONFLICT,
                     "E-Mail-Adresse bereits vorhanden.");
         }
+
+        String hashedPassword = passwordEncoder.encode(dto.getPassword());
         User newUser = new User(
                 dto.getFirstName(),
                 dto.getLastName(),
                 dto.getEmail(),
                 dto.getPhoneNumber(),
-                dto.getPassword()
+                hashedPassword
         );
 
         return userRepository.save(newUser); // ID wird automatisch generiert
@@ -42,8 +49,7 @@ public class UserService {
                         HttpStatus.NOT_FOUND, "E-Mail-Adresse nicht bekannt."
                 ));
 
-        //TODO Passwort verschlüsseln?
-        if (!user.getPassword().equals(dto.getPassword())) {
+        if (!passwordEncoder.matches(dto.getPassword(), user.getPassword())) {
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED, "Falsches Passwort."
             );

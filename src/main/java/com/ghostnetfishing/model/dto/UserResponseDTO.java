@@ -1,4 +1,4 @@
-package com.example.ghostnetfishing.dto;
+package com.ghostnetfishing.model.dto;
 
 import java.util.UUID;
 

@@ -1,0 +1,33 @@
+INSERT INTO `app_user` (`id`, `email`, `first_name`, `last_name`, `password`, `phone_number`)
+VALUES (0x16c710ecb04a462892812c1edccae9de, 'joe@average.com', 'Joe', 'Average',
+        '$2a$10$xsjnCF6TuWN5x5E17o30N.IhE01k.ZreHvpu8w4UDgKxpVs5B7f7O', '+1 205-684-2229'),
+       (0x5a59cd1321024bc5980735e7babd9196, 'erik@johansson.com', 'Erik', 'Johansson',
+        '$2a$10$xkc6oZsH0BbjNNjhdMHG6ugPzv3YIAwOOWb2x7dS50jPiJSejzByq', '+46 79 290 64 02'),
+       (0xb4318cda79d149c5a26ae4aece0cea54, 'mary@major.com', 'Mary', 'Major',
+        '$2a$10$mWufY9WebY3mYX0SBJxtnuLs6TV3h7IfbPJanFXVErmz05FWsUIYC', '+1 505-644-3447'),
+       (0xbbd202d188a343ed92c512665a5138bf, 'max@mustermann.de', 'Max', 'Mustermann',
+        '$2a$10$mqeabAYSq8MvM2lHym7c5OpFjguxu3EsuAx1yss/9N3qRlg3ewLoG', '+49 15051 990492'),
+       (0xd91ba4ad6dbe4c929cd2e20247a8025f, 'lieschen@mueller.de', 'Lieschen', 'Müller',
+        '$2a$10$9BoA5efcltbXx/hwqCPAQea2NZXEtGA/qvqlU3vuoI93IOrvQw8nq', '+49 160 22863541');
+
+INSERT INTO `ghost_net` (`id`, `last_changes_date`, `latitude`, `longitude`, `reporter_first_name`,
+                         `reporter_last_name`, `reporting_date`, `size_in_qm`, `state`, `last_changes_user_id`,
+                         `recovering_user_id`)
+VALUES (0x2d932ddca1234874b24d7ae5a4d307e8, NULL, 43.054947, -23.203159, 'Jan', 'Kowalski',
+        '2025-06-21 08:32:16.000000', 3, 'REPORTED', NULL, NULL),
+       (0x48b30b3156a34b2086228fd39302dfcf, '2025-01-03 12:40:08.000000', 68.609571, 8.613778, 'John', 'Doe',
+        '2024-12-29 16:14:17.000000', 12, 'RECOVERED', 0xb4318cda79d149c5a26ae4aece0cea54,
+        0xb4318cda79d149c5a26ae4aece0cea54),
+       (0x6033d536059740a5a9030de28746ae8a, NULL, 66.037043, 7.559092, 'Erik', 'Johansson',
+        '2025-09-06 13:37:27.000000', 10, 'REPORTED', NULL, NULL),
+       (0x76b3e674ec424dd2aeca3b91eda0d3f5, '2025-03-18 06:27:39.000000', -5.219379, 48.16456, 'Mario', 'Rossi',
+        '2025-03-14 23:03:32.000000', 7, 'RECOVERY_PENDING', 0x5a59cd1321024bc5980735e7babd9196,
+        0x5a59cd1321024bc5980735e7babd9196),
+       (0x98cb96464ef041f6bb93eaab74b9d65b, '2025-10-04 18:47:50.000000', 31.146278, -32.385154, 'Piet', 'Pompies',
+        '2025-08-07 21:33:25.000000', 6, 'MISSING', 0x5a59cd1321024bc5980735e7babd9196, NULL),
+       (0xc4ee5d0b29e04ba5b66315ac02cc1037, NULL, 72.356662, 14.766124, 'Erik', 'Johansson',
+        '2025-08-09 19:36:38.000000', 14, 'REPORTED', NULL, NULL),
+       (0xe95641df11ea47dea3a11ad186c1c623, NULL, 30.942394, -79.452628, 'Mary', 'Major', '2025-09-23 10:09:46.000000',
+        9, 'REPORTED', NULL, NULL),
+       (0xebfd1c84575b44f29fcd48313b8289ad, NULL, 37.197624, -67.499503, 'Mary', 'Major', '2025-10-07 21:38:51.000000',
+        8, 'REPORTED', NULL, NULL);

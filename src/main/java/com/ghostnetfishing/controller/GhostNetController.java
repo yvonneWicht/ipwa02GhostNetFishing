@@ -1,10 +1,10 @@
-package com.example.ghostnetfishing.controller;
+package com.ghostnetfishing.controller;
 
-import com.example.ghostnetfishing.dto.GhostNetReportDTO;
+import com.ghostnetfishing.model.dto.GhostNetReportDTO;
 
-import com.example.ghostnetfishing.dto.UserResponseDTO;
-import com.example.ghostnetfishing.entities.GhostNetState;
-import com.example.ghostnetfishing.service.GhostNetService;
+import com.ghostnetfishing.model.dto.UserResponseDTO;
+import com.ghostnetfishing.model.enums.GhostNetState;
+import com.ghostnetfishing.service.GhostNetService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -77,7 +77,6 @@ public class GhostNetController {
     @PostMapping("ghostNets/report")
     public String reportGhostNet(@Valid @ModelAttribute("ghostNetReportDTO") GhostNetReportDTO dto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
 
-        //TODO: bindingResult zentral ablegen in helper?
         if (bindingResult.hasErrors()) {
             List<String> errorMessages = bindingResult.getAllErrors().stream()
                     .map(ObjectError::getDefaultMessage)

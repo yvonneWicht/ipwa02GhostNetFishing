@@ -1,26 +1,22 @@
-package com.example.ghostnetfishing.service;
+package com.ghostnetfishing.service;
 
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.example.ghostnetfishing.dto.GhostNetsFullDTO;
-import com.example.ghostnetfishing.dto.GhostNetReportDTO;
-import com.example.ghostnetfishing.dto.GhostNetsMinimumDTO;
-import com.example.ghostnetfishing.entities.GhostNet;
-import com.example.ghostnetfishing.entities.GhostNetState;
-import com.example.ghostnetfishing.entities.User;
-import com.example.ghostnetfishing.repositories.GhostNetRepository;
-import com.example.ghostnetfishing.repositories.UserRepository;
-import jakarta.servlet.http.HttpSession;
-import org.springframework.http.HttpStatus;
+import com.ghostnetfishing.model.dto.GhostNetsFullDTO;
+import com.ghostnetfishing.model.dto.GhostNetReportDTO;
+import com.ghostnetfishing.model.dto.GhostNetsMinimumDTO;
+import com.ghostnetfishing.model.entities.GhostNet;
+import com.ghostnetfishing.model.enums.GhostNetState;
+import com.ghostnetfishing.model.entities.User;
+import com.ghostnetfishing.repositories.GhostNetRepository;
+import com.ghostnetfishing.repositories.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.server.ResponseStatusException;
 
-import static com.example.ghostnetfishing.entities.GhostNetState.*;
+import static com.ghostnetfishing.model.enums.GhostNetState.*;
 
 @Service
 public class GhostNetService {

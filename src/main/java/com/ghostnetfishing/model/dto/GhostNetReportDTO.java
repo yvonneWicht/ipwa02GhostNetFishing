@@ -1,8 +1,8 @@
 //Separation of Concerns, hier alles was Schnittstelle zu Datenbank ist
 
-package com.example.ghostnetfishing.dto;
+package com.ghostnetfishing.model.dto;
 
-import com.example.ghostnetfishing.entities.GhostNetState;
+import com.ghostnetfishing.model.enums.GhostNetState;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
