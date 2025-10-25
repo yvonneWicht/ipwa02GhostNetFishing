@@ -5,11 +5,7 @@
 <header th:replace="~{fragments/nav :: nav}"></header>
 <main>
     <h1>Login</h1>
-    <div th:if="${errorMessage}" class="my-4 alert alert-danger">
-        <ul>
-            <li th:each="message : ${errorMessage}" th:text="${message}"></li>
-        </ul>
-    </div>
+    <div th:replace="~{fragments/messages :: messages}"></div>
     <form th:action="@{/user/login}" th:object="${userLoginDTO}" method="post">
         <div class="row mb-3">
             <label for="email" class="col-2 col-form-label">E-Mail</label>

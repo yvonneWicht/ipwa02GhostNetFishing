@@ -1,8 +1,6 @@
 package com.ghostnetfishing.model.entities;
 
-
 import jakarta.persistence.*;
-
 import java.util.UUID;
 
 @Entity
@@ -13,16 +11,13 @@ public class User {
     private UUID id;
     private String firstName;
     private String lastName;
-
-    //verhindert, dass zweimal die gleiche MailAdresse in der DB vorhanden ist, allerdings werden Datensätze
-    // einfach überschreiben wenn man einen Post-Aufruf mit einer bereits vorhandenen Mail-Adresse ausführt
-    //Datensatz ohne Mail-Adresse löst 500er Fehler aus
-    @Column(unique = true, nullable = false)
+    @Column(unique = true)
     private String email;
     private String phoneNumber;
     private String password;
 
-    public User() {}
+    public User() {
+    }
 
     public User(String firstName, String lastName, String email, String phoneNumber, String password) {
         this.firstName = firstName;

@@ -1,12 +1,9 @@
-//Separation of Concerns, hier alles was Schnittstelle zu Datenbank ist
-
 package com.ghostnetfishing.model.dto;
 
 import com.ghostnetfishing.model.enums.GhostNetState;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-
 import java.util.Date;
 
 public class GhostNetReportDTO {
@@ -17,7 +14,6 @@ public class GhostNetReportDTO {
     @NotNull(message = "Geschätzte Größe in m² darf nicht leer sein.")
     @Positive(message = "Geschätzte Größe in m² muss größer als 0 sein.")
     private Integer sizeInQm;
-    private GhostNetState state;
     private Date reportingDate;
     @NotBlank(message = "Vorname darf nicht leer sein.")
     private String reporterFirstName;
@@ -49,14 +45,6 @@ public class GhostNetReportDTO {
 
     public void setSizeInQm(Integer sizeInQm) {
         this.sizeInQm = sizeInQm;
-    }
-
-    public GhostNetState getState() {
-        return state;
-    }
-
-    public void setState(GhostNetState state) {
-        this.state = state;
     }
 
     public Date getReportingDate() {

@@ -1,6 +1,5 @@
 package com.ghostnetfishing.model.entities;
 
-
 import com.ghostnetfishing.model.enums.GhostNetState;
 import jakarta.persistence.*;
 
@@ -9,49 +8,40 @@ import java.util.UUID;
 
 @Entity
 public class GhostNet {
-
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-
-    // Alternativ könnte man den Geography-Datentyp nutzen, um z. B. Umkreissuchen effizient in SQL auszuführen.
-    // Für die Fallstudie habe ich mich jedoch für Double entschieden, da dies einfacher zu implementieren ist“
-    //Wrapper-Klassen da nullable, wichtig für leere Datenbankfelder,
-    // damit keine Verwechslungen mit 0 entstehen
     private Double latitude;
     private Double longitude;
     private Integer sizeInQm;
-    private Date reportingDate; //Automatisch als Timestamp
+    private Date reportingDate;
 
+    //default value for every new ghostNet is 'REPORTED'
     @Enumerated(EnumType.STRING)
-    private GhostNetState state; //Default ist gemeldet
+    private GhostNetState state = GhostNetState.REPORTED;
 
     private String reporterFirstName;
     private String reporterLastName;
 
-    @ManyToOne(fetch = FetchType.EAGER) //wird immer geladen, lazy würde nur bei explizitem aufruf von getUser() laden, ich kann eager nutzen, da ich durch meine DTO-Schicht die Daten sowieso nur lade, wenn ein user eingeloggt ist
-    @JoinColumn(name = "recovering_user_id", referencedColumnName="id", nullable = true)
+    @ManyToOne
+    @JoinColumn(name = "recovering_user_id", referencedColumnName = "id", nullable = true)
     private User recoveringUser;
 
     private Date lastChangesDate;
-    @ManyToOne(fetch = FetchType.EAGER) //wird immer geladen, lazy würde nur bei explizitem aufruf von getUser() laden, ich kann eager nutzen, da ich durch meine DTO-Schicht die Daten sowieso nur lade, wenn ein user eingeloggt ist
-    @JoinColumn(name = "last_changes_user_id", referencedColumnName="id", nullable = true)
+    @ManyToOne
+    @JoinColumn(name = "last_changes_user_id", referencedColumnName = "id", nullable = true)
     private User lastChangesUser;
 
-    //Name und Vorname mit in die Tabelle, mehrere anonyme Meldungen würden sonst zu doppelten User-Einträgen in der DB führen
-
     public GhostNet() {
-
     }
 
-    public GhostNet(Double latitude, Double longitude, Integer sizeInQm, String reporterFirstName, String reporterLastName, Date reportingDate, GhostNetState state) {
+    public GhostNet(Double latitude, Double longitude, Integer sizeInQm, String reporterFirstName, String reporterLastName, Date reportingDate) {
         this.latitude = latitude;
         this.longitude = longitude;
         this.sizeInQm = sizeInQm;
         this.reporterFirstName = reporterFirstName;
         this.reporterLastName = reporterLastName;
         this.reportingDate = reportingDate;
-        this.state = state;
     }
 
     public UUID getId() {

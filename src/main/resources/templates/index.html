@@ -50,10 +50,17 @@
                         </p>
                     </div>
                 </td>
-                <!-- utext führt den Inhalt als HTML aus, nur bei sicheren Quellen verwenden, da die Daten hier aus meiner DB kommen unbedenklich-->
+                <!-- utext to interpret content as HTML-->
                 <td th:if="${session.currentUser != null}"
                     th:utext="${(ghostNet.recoveringUser != null)
-                    ? ghostNet.recoveringUser.firstName + ' ' + ghostNet.recoveringUser.lastName + '</br>Tel.: ' + ghostNet.recoveringUser.phoneNumber : ''}">
+                                ? ghostNet.recoveringUser.firstName + ' '
+                                  + ghostNet.recoveringUser.lastName
+                                  + '</br>Tel.: <a href=&quot;tel:'
+                                  + ghostNet.recoveringUser.phoneNumber
+                                  + '&quot;>'
+                                  + ghostNet.recoveringUser.phoneNumber
+                                  + '</a>'
+                                : ''}">
                 </td>
             </tr>
             </tbody>

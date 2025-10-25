@@ -18,7 +18,8 @@ public class UserRegisterDTO {
     @NotBlank(message = "Passwort-Wiederholung darf nicht leer sein.")
     private String passwordRepeat;
 
-    public UserRegisterDTO() {}
+    public UserRegisterDTO() {
+    }
 
     public String getFirstName() {
         return firstName;

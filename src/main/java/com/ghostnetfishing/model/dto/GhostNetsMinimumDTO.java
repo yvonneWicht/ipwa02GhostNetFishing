@@ -1,7 +1,6 @@
 package com.ghostnetfishing.model.dto;
 
 import com.ghostnetfishing.model.enums.GhostNetState;
-
 import java.util.Date;
 import java.util.UUID;
 
@@ -14,7 +13,6 @@ public class GhostNetsMinimumDTO {
     private GhostNetState state;
 
     public GhostNetsMinimumDTO(){
-
     }
 
     public GhostNetsMinimumDTO(

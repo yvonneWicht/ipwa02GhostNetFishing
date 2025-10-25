@@ -24,21 +24,20 @@ import java.util.List;
 @RequestMapping("/user")
 public class UserController {
     private final UserService userService;
-
     public UserController(final UserService userService) {
         this.userService = userService;
     }
 
     @GetMapping("/register")
-    public String GoToUserRegister(Model model) {
+    public String goToUserRegister(Model model) {
         model.addAttribute("pageTitle", "Registrieren");
         model.addAttribute("userRegisterDTO", new UserRegisterDTO());
         return "user/register";
     }
 
     @PostMapping("/register")
-    public String registerUser(@Valid @ModelAttribute("userRegisterDTO") UserRegisterDTO dto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
-
+    public String registerUser(@Valid @ModelAttribute("userRegisterDTO") UserRegisterDTO dto,
+                               BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
         if (bindingResult.hasErrors()) {
             List<String> errorMessages = bindingResult.getAllErrors().stream()
                     .map(ObjectError::getDefaultMessage)
@@ -53,8 +52,7 @@ public class UserController {
             redirectAttributes.addFlashAttribute("successMessage", "Registrierung erfolgreich");
             //Redirect um Request zu leeren
             return "redirect:/user/register";
-        }
-        catch (ResponseStatusException e) {
+        } catch (ResponseStatusException e) {
             model.addAttribute("errorMessage", e.getReason());
             return "user/register";
         }
@@ -94,17 +92,17 @@ public class UserController {
             );
 
             model.addAttribute("currentUser", response);
-            return "redirect:/"; // Weiterleitung zur Startseite
+            return "redirect:/";
         } catch (ResponseStatusException e) {
             model.addAttribute("errorMessage", e.getReason());
-            return "/user/login"; // zurück zum Login-Formular mit Fehlermeldung
+            return "/user/login";
         }
     }
 
     @PostMapping("/logout")
     public String logout(SessionStatus status, HttpSession session) {
-        status.setComplete();   // löscht nur die @SessionAttributes
-        session.invalidate();   // killt den Rest der Session
+        status.setComplete();   // removes @SessionAttributes
+        session.invalidate();   // kills rest of the session
         return "redirect:/";
     }
 }

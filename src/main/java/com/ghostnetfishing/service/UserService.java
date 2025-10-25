@@ -14,7 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class UserService {
     private final UserRepository userRepository;
-    //Kmbination aus Bean und Autowired sorgt dafür, dass nur ein Objekt erzeugt wird, welches überall genutzt wird
+
     @Autowired
     private PasswordEncoder passwordEncoder;
 

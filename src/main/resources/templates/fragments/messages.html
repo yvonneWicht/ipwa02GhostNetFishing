@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="messages">
+    <div th:if="${successMessage}" th:text="${successMessage}" class="my-4 alert alert-success"></div>
+    <div th:if="${errorMessage}" class="my-4 alert alert-danger">
+        <ul>
+            <li th:each="message : ${errorMessage}" th:text="${message}"></li>
+        </ul>
+    </div>
+</div>
+</html>

@@ -1,7 +1,3 @@
-// In Fallstudie erwähnen, dass die Lösung weniger flexibel ist, und falls sich in den Anforderungen herausstellt,
-// das sich Status ändern können oder eine leichtere Pflege gewollt ist Refactoring zu einer Datenbanktabelle
-// durch diese Implementierung wird wenig Code-Overhead erzeugt, da keine CRUD-Methoden nötig sind
-
 package com.ghostnetfishing.model.enums;
 
 public enum GhostNetState {

@@ -1,7 +1,6 @@
 package com.ghostnetfishing.controller;
 
 import com.ghostnetfishing.model.dto.GhostNetReportDTO;
-
 import com.ghostnetfishing.model.dto.UserResponseDTO;
 import com.ghostnetfishing.model.enums.GhostNetState;
 import com.ghostnetfishing.service.GhostNetService;
@@ -28,33 +27,31 @@ public class GhostNetController {
 
     @GetMapping("/")
     public String home(Model model, HttpSession session) {
-
-        //Model hat eine Gültigkeit nur für den einen Request
         model.addAttribute("pageTitle", "GhostNetFishing");
         model.addAttribute("states", GhostNetState.values());
 
-        //So wird jedesmal wenn die Seite geladen wird ein Datenbankabruf gestartet,
-        // macht aber durchaus Sinn, da ja andere Leute parallel eingeloggt sein könnten
-
+        // call the current database state every time the site is loaded
         if (session.getAttribute("currentUser") != null) {
             model.addAttribute("ghostNets", ghostNetService.getFullGhostNets());
         } else {
             model.addAttribute("ghostNets", ghostNetService.getMinimumGhostNets());
         }
 
-        return "index"; //das return-Statement sucht das Thymeleaf-Template mit dem entsprechenden Namen
+        return "index";
     }
 
-    //Da HTML nur GET und POST kann hier ein PostMapping und kein PUT-Mapping
     @PostMapping("/")
     public String changeGhostNetState(@RequestParam UUID id,
                                       @RequestParam GhostNetState state,
                                       HttpSession session,
-                                      RedirectAttributes redirectAttributes){
+                                      RedirectAttributes redirectAttributes) {
         UserResponseDTO currentUser = (UserResponseDTO) session.getAttribute("currentUser");
         UUID currentUserId = currentUser.getId();
+
         ghostNetService.updateState(id, state, currentUserId);
+
         redirectAttributes.addFlashAttribute("successMessage", "Status erfolgreich geändert");
+
         return "redirect:/";
     }
 
@@ -63,7 +60,7 @@ public class GhostNetController {
         GhostNetReportDTO dto = new GhostNetReportDTO();
         UserResponseDTO user = (UserResponseDTO) session.getAttribute("currentUser");
 
-        if(user !=null) {
+        if (user != null) {
             dto.setReporterFirstName(user.getFirstName());
             dto.setReporterLastName(user.getLastName());
         }
@@ -75,8 +72,8 @@ public class GhostNetController {
     }
 
     @PostMapping("ghostNets/report")
-    public String reportGhostNet(@Valid @ModelAttribute("ghostNetReportDTO") GhostNetReportDTO dto, BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
-
+    public String reportGhostNet(@Valid @ModelAttribute("ghostNetReportDTO") GhostNetReportDTO dto,
+                                 BindingResult bindingResult, RedirectAttributes redirectAttributes, Model model) {
         if (bindingResult.hasErrors()) {
             List<String> errorMessages = bindingResult.getAllErrors().stream()
                     .map(ObjectError::getDefaultMessage)
@@ -95,5 +92,4 @@ public class GhostNetController {
             return "/ghostNets/report";
         }
     }
-
 }

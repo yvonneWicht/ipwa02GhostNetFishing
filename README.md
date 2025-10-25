@@ -21,6 +21,9 @@ Standard access data is stored in the application.properties. If your local
 MySQL installation uses different credentials, please adjust the values 
 `spring.datasource.username` and `spring.datasource.password` in the application.properties.
 
+#### Attention: Database Configuration is set for testing
+Hibernate is configured to creat the schema and fill it with test data at startup and drop it at shutdown.
+Change the 'spring.jpa.hibernate.ddl-auto' in the application.properties when the application is no longer in testing mode.
 ---
 
 ### Run the application

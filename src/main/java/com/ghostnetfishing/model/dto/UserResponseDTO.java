@@ -9,7 +9,8 @@ public class UserResponseDTO {
     private String email;
     private String phoneNumber;
 
-    public UserResponseDTO(){}
+    public UserResponseDTO(){
+    }
 
     public UserResponseDTO(UUID id, String firstName, String lastName, String email, String phoneNumber) {
         this.id = id;

@@ -28,9 +28,6 @@ public class GhostNetService {
         this.userRepository = userRepository;
     }
 
-    // sorgt dafür, dass die gesamte Methode ausgeführt wird, oder nichts, schlägt also ein Teil fehl, 
-    // wird ein Rollback der bisher ausgeführten DB-Operationen gemacht
-    // nur für Create, Update, Delete Methoden
     @Transactional
     public GhostNet createNewGhostNet(GhostNetReportDTO dto) {
         Date currentDate = new Date();
@@ -41,8 +38,7 @@ public class GhostNetService {
                 dto.getSizeInQm(),
                 dto.getReporterFirstName(),
                 dto.getReporterLastName(),
-                currentDate,
-                REPORTED
+                currentDate
         );
         return ghostNetRepository.save(newGhostNet);
     }
@@ -80,11 +76,9 @@ public class GhostNetService {
                 .toList();
     }
 
-    //TODO: nochmal vollständig die Methode durchdenken
     @Transactional
     public GhostNet updateState(UUID id, GhostNetState newState, UUID currentUserId) {
         Optional<GhostNet> existingGhostNet = ghostNetRepository.findById(id);
-
         Optional<User> existingCurrentUser = userRepository.findById(currentUserId);
         User currentUser = new User();
         Date currentDate = new Date();

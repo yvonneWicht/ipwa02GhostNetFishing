@@ -19,7 +19,8 @@ public class GhostNetsFullDTO {
     private User lastChangesUser;
     private Date lastChangesDate;
 
-    public GhostNetsFullDTO() {}
+    public GhostNetsFullDTO() {
+    }
 
     public GhostNetsFullDTO(
             UUID id,
